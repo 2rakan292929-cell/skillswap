@@ -1,24 +1,22 @@
-# README
+# SkillSwap
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A peer-to-peer skill exchange web application built for students to browse, offer, request, filter, and manage skills.
 
-Things you may want to cover:
+## Tech Stack
 
-* Ruby version
+- **Framework:** Ruby on Rails 8
+- **Database:** SQLite
+- **Styling:** Tailwind CSS
+- **UI Language:** English
 
-* System dependencies
+## Features
 
-* Configuration
+- Browse offered and requested skills (`Offer Skill` / `Request Skill`)
+- Filter skills by category and type (`Filter` and `Reset`)
+- Create, edit, and delete skills (full CRUD)
 
-* Database creation
+## Local Setup
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+1. Install dependencies:
+   ```bash
+   bundle install
