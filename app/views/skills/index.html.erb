@@ -1,0 +1,58 @@
+<div class="max-w-5xl mx-auto p-6">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">SkillSwap</h1>
+      <p class="text-sm text-gray-600">Browse offered and requested skills among students</p>
+    </div>
+    <%= link_to "Add Skill", new_skill_path, class: "px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700" %>
+  </div>
+
+  <% if notice.present? %>
+    <div class="mb-4 p-3 rounded-lg bg-green-100 text-green-800 text-sm">
+      <%= notice %>
+    </div>
+  <% end %>
+
+  <%= form_with url: root_path, method: :get, local: true, class: "flex flex-wrap items-center gap-3 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-200" do %>
+    <%= select_tag :category,
+        options_for_select([["All Categories", ""]] + Skill::CATEGORIES.map { |c| [c, c] }, params[:category]),
+        class: "rounded-lg border-gray-300 text-sm" %>
+
+    <%= select_tag :skill_type,
+        options_for_select([["All Types", ""], ["Offer Skill", "offer"], ["Request Skill", "request"]], params[:skill_type]),
+        class: "rounded-lg border-gray-300 text-sm" %>
+
+    <%= submit_tag "Filter", class: "px-4 py-2 rounded-lg bg-gray-800 text-white text-sm font-medium hover:bg-gray-900 cursor-pointer" %>
+    <%= link_to "Reset", root_path, class: "px-3 py-2 rounded-lg bg-white border border-gray-300 text-gray-700 text-sm hover:bg-gray-100" %>
+  <% end %>
+
+  <% if @skills.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <% @skills.each do |skill| %>
+        <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-700"><%= skill.category %></span>
+            <span class="text-xs px-2.5 py-1 rounded-full <%= skill.skill_type == 'offer' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' %>">
+              <%= skill.skill_type == "offer" ? "Offer Skill" : "Request Skill" %>
+            </span>
+          </div>
+
+          <h2 class="text-lg font-semibold text-gray-900"><%= skill.title %></h2>
+          <p class="text-sm text-gray-600 mt-1"><%= skill.description %></p>
+          <p class="text-xs text-gray-400 mt-3">By: <%= skill.user&.name %></p>
+
+          <div class="flex items-center gap-3 mt-4 pt-3 border-t border-gray-100 text-sm">
+            <%= link_to "Edit", edit_skill_path(skill), class: "text-blue-600 hover:underline font-medium" %>
+            <%= button_to "Delete", skill_path(skill), method: :delete,
+                data: { turbo_confirm: "Are you sure you want to delete this skill?" },
+                class: "text-red-600 hover:underline font-medium bg-transparent border-0 p-0 cursor-pointer" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="p-8 text-center rounded-xl border border-dashed border-gray-300 text-gray-500">
+      No skills added yet. Start by adding your first skill!
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,40 @@
+<div class="max-w-2xl mx-auto p-6">
+  <h1 class="text-2xl font-bold text-gray-900 mb-6">Add New Skill</h1>
+
+  <% if @skill.errors.any? %>
+    <div class="mb-4 p-3 rounded-lg bg-red-100 text-red-800 text-sm">
+      <ul class="list-disc list-inside">
+        <% @skill.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @skill, local: true, class: "space-y-4 bg-white p-6 rounded-xl border border-gray-200 shadow-sm" do |f| %>
+    <div>
+      <%= f.label :title, "Title", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.text_field :title, class: "w-full rounded-lg border-gray-300" %>
+    </div>
+
+    <div>
+      <%= f.label :category, "Category", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.select :category, Skill::CATEGORIES, {}, class: "w-full rounded-lg border-gray-300" %>
+    </div>
+
+    <div>
+      <%= f.label :skill_type, "Skill Type", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.select :skill_type, [["Offer Skill", "offer"], ["Request Skill", "request"]], {}, class: "w-full rounded-lg border-gray-300" %>
+    </div>
+
+    <div>
+      <%= f.label :description, "Description", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.text_area :description, rows: 4, class: "w-full rounded-lg border-gray-300" %>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <%= f.submit "Create Skill", class: "px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer" %>
+      <%= link_to "Cancel", root_path, class: "px-4 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200" %>
+    </div>
+  <% end %>
+</div>
