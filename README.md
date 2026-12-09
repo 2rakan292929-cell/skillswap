@@ -18,5 +18,17 @@ A peer-to-peer skill exchange web application built for students to browse, offe
 ## Local Setup
 
 1. Install dependencies:
-   ```bash
-   bundle install
+
+bundle install
+
+2. Prepare the database:
+
+bin/rails db:prepare
+
+3. Start the server:
+
+bin/rails server
+
+4. Open the app in your browser:
+
+http://localhost:3000
